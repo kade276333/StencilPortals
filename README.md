@@ -2,6 +2,10 @@
 
 Seamless see-through, walk-through portals for Unity 6 URP, built for VR (single-pass stereo) and flat screens.
 
+> **Made by AI.** Nearly all of this, including the code, shaders, editor tools and docs, was written by Claude
+> (Anthropic's AI model) through Claude Code. A human directed it and tested it in a VR game. Review it as you
+> would any AI-generated code.
+
 - Stencil-masked portal views drawn in the main camera pass (no render textures), up to 4 views per frame, 7 on screen.
 - Oblique near-plane clipping, portal-aware culling, occlusion test, recursion-free "sky fill" for doorways seen through other portals.
 - Head-crossing teleport for the local player, Rigidbody props that fly through, and "ghost" clones so arms and objects that are halfway through show up on the other side.
@@ -156,6 +160,13 @@ Globals are set every frame by `PortalLighting.cs`; nothing to wire.
 
 This folder has a `CLAUDE.md`. Open your project in Claude Code and ask it to "set up StencilPortals for my game"; it has the steps and knows which hooks to write for your player, props and networking.
 
+## Credits
+
+Written almost entirely by Claude (Anthropic) through Claude Code, under kade276333's direction.
+
 ## License
 
-MIT, see `LICENSE`.
+Custom, see `LICENSE`. In short:
+- **You can** use and modify it in any project, free or commercial, including games you sell.
+- **You can't** sell the portal system itself (on an asset store, as a kit or template, behind a paywall, and so on), however heavily it has been modified.
+- If you share it, share it for free and keep the license.
