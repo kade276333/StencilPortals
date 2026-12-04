@@ -15,6 +15,7 @@ Seamless see-through, walk-through portals for Unity 6 URP, built for VR (single
 ## Requirements
 
 - Unity 6 (developed on 6000.3) with **URP** and Render Graph enabled (the default; not "Compatibility Mode").
+- URP Renderer **Rendering Path: Forward**. Made and tested for Forward only. Forward+ and Deferred are not supported.
 - Nothing else. Networking, locomotion and gravity are plugged in through small interfaces.
 
 ## Install (into `Assets/`)
@@ -150,7 +151,7 @@ Globals are set every frame by `PortalLighting.cs`; nothing to wire.
 
 ## Troubleshooting
 
-- **Doorway shows only a flat colour / sky**: the renderer feature is missing on the active URP renderer, the `PortalMask` layer doesn't exist, `partner` isn't set, or `maxPortalViews` is 0.
+- **Doorway shows only a flat colour / sky**: the renderer uses Forward+ or Deferred (switch it to Forward), the renderer feature is missing on the active URP renderer, the `PortalMask` layer doesn't exist, `partner` isn't set, or `maxPortalViews` is 0.
 - **Nothing visible at all**: the camera's Culling Mask excludes `PortalMask`, or the mask material on `Mask` isn't one of `PortalMask_1..7`.
 - **Flicker or a seam at the opening**: the frame/wall must be thicker than `obliqueFallbackDistance` (0.25 m) around the opening, and the portal plane flush with it.
 - **Portal looks black right after crossing**: intended — other portals seen through a portal fade in over `portalFadeInTime`.
@@ -158,7 +159,30 @@ Globals are set every frame by `PortalLighting.cs`; nothing to wire.
 
 ## Using Claude Code
 
-This folder has a `CLAUDE.md`. Open your project in Claude Code and ask it to "set up StencilPortals for my game"; it has the steps and knows which hooks to write for your player, props and networking.
+This folder has a `CLAUDE.md` with the integration steps. Open your project in Claude Code and paste this:
+
+```text
+Install the StencilPortals portal system into this Unity project and hook it up to my game.
+
+1. Clone https://github.com/kade276333/StencilPortals into Assets/StencilPortals (git submodule if this
+   project is a git repo, plain clone otherwise). Then read Assets/StencilPortals/CLAUDE.md and README.md
+   and follow CLAUDE.md's integration checklist.
+2. Before changing anything, look through the project and tell me:
+   - the Unity version, the URP renderer assets in use and their Rendering Path (StencilPortals needs
+     Forward; if a renderer is Forward+ or Deferred, ask me before switching it),
+   - my player / camera rig and locomotion script, my grabbable or physics prop scripts, my avatar
+     scripts, any per-object gravity, any mirror/reflection cameras, and my networking library,
+   - which StencilPortals hooks (IPortalPlayer, IPortalTraveller, IPortalRig, IPortalGravity,
+     SkipCamera) you plan to implement on which of my classes.
+   Wait for my OK on that plan.
+3. Then do it: add the PortalMask layer, add Portal Renderer Feature to every URP renderer in use, and
+   write the adapters. Keep the dependency one-way (my code uses Portals, never edit StencilPortals'
+   runtime code to reference my types). Wire references with serialized fields, not Find/GetComponent at
+   runtime.
+4. Don't enter Play mode, start a lightmap bake, or change scenes/prefabs beyond what's needed without
+   asking me. When done, make sure everything compiles, and list every file you changed and anything I
+   still need to do by hand in the Editor (e.g. placing a Portal Pair).
+```
 
 ## Credits
 
